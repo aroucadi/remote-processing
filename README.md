@@ -5,7 +5,7 @@
 <h4>Offload compute-heavy, batch, and background agent workloads to Google Cloud Vertex AI and Cloud Run</h4>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python: 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
+[![Python: 3.10+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
 [![Standard: Open Agent Skills](https://img.shields.io/badge/Standard-Open%20Agent%20Skills-brightgreen.svg)](SKILL.md)
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Python%20Stdlib%20Only-green.svg)](scripts/verify_remote_processing.py)
 [![CI](https://img.shields.io/badge/CI-Passing-success.svg)](.github/workflows/ci.yml)
