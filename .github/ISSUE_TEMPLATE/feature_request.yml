@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest an enhancement, new fallback model, or harness integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Please describe the feature you would like to see in `remote-processing`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Friction Point
+      description: What developer problem or agent failure mode does this feature solve?
+      placeholder: "When running long batch migrations on Harness X, the agent..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: Describe your proposed CLI flag, fallback model, or workflow change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any other workarounds or alternative designs you have considered?
