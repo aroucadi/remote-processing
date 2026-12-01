@@ -5,12 +5,19 @@
 <h4>Offload compute-heavy, batch, and background agent workloads to Google Cloud Vertex AI and Cloud Run</h4>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python: 3.9+](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
+[![Python: 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
 [![Standard: Open Agent Skills](https://img.shields.io/badge/Standard-Open%20Agent%20Skills-brightgreen.svg)](SKILL.md)
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Python%20Stdlib%20Only-green.svg)](scripts/verify_remote_processing.py)
-[![Harnesses: Universal](https://img.shields.io/badge/Harnesses-Antigravity%20%7C%20Claude%20%7C%20Gemini%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Codex-purple.svg)](#-quickstart-60-second-install)
 [![CI](https://img.shields.io/badge/CI-Passing-success.svg)](.github/workflows/ci.yml)
-[![Quality: 100/100](https://img.shields.io/badge/SkillEvaluator-100%2F100%20Grade%20A-76B900.svg)](#-validation--quality-gates)
+
+<p>
+  <a href="#visual-demonstration">Visual Demo</a> &middot;
+  <a href="#capabilities-at-a-glance">Capabilities</a> &middot;
+  <a href="#-system-architecture">System Architecture</a> &middot;
+  <a href="#-quickstart-60-second-install">Quickstart</a> &middot;
+  <a href="#-trigger-to-output-matrix">Tool Matrix</a> &middot;
+  <a href="#-community--governance">Community</a>
+</p>
 
 </div>
 
@@ -66,6 +73,59 @@ Seamlessly synchronize completed task results back to local agent conversations:
 
 </td>
 </tr></tbody></table>
+
+---
+
+## 🏗️ System Architecture
+
+`remote-processing` decouples resource-intensive agent tasks from local execution threads using a deterministic four-tier fallback waterfall and desktop conversation synchronization:
+
+```mermaid
+flowchart TD
+    subgraph Client["AI Coding Agents & Local Workspaces"]
+        Agent["AI Coding Agent<br/>(Antigravity / Claude / Cursor / Codex)"]
+        Verify["scripts/verify_remote_processing.py<br/>(Deterministic Environment Audit)"]
+        Dispatcher["scripts/remote_dispatcher.py<br/>(Task Dispatcher & Orchestrator)"]
+    end
+
+    subgraph Waterfall["Automated Model Fallback Waterfall"]
+        direction TB
+        T1["Tier 1: gemini-4-carbon<br/>(Deep Architectural Reasoning)"]
+        T2["Tier 2: gemini-4-neon<br/>(Strategic Planning & Multi-File Review)"]
+        T3["Tier 3: gemini-4-hydrogen<br/>(Agentic Execution & Refactoring)"]
+        T4["Tier 4: gemini-3.8-flash<br/>(High-Throughput Fallback Driver)"]
+    end
+
+    subgraph GCP["Google Cloud Compute Infrastructure"]
+        VAI["Vertex AI Model Endpoints<br/>(Location: us)"]
+        CR["Cloud Run Batch Jobs<br/>(Region: europe-west1)"]
+    end
+
+    subgraph Sync["Desktop & Conversation Synchronization"]
+        AgentAPI["agentapi CLI<br/>(Desktop Synchronization Bridge)"]
+        Desktop["Antigravity Desktop Chat<br/>(Live Session Update)"]
+        CI["Headless CI / CLI<br/>(stdout Stream Fallback)"]
+    end
+
+    Agent --> Dispatcher
+    Dispatcher -.->|"Pre-flight audit"| Verify
+    Dispatcher -->|"Primary attempt"| T1
+    T1 -.->|"HTTP 429/503 fallback"| T2
+    T2 -.->|"HTTP 429/503 fallback"| T3
+    T3 -.->|"HTTP 429/503 fallback"| T4
+    T1 --> VAI
+    T2 --> VAI
+    T3 --> VAI
+    T4 --> VAI
+    Dispatcher -->|"Containerized batch job"| CR
+    VAI --> AgentAPI
+    CR --> AgentAPI
+    AgentAPI -->|"send-message / new-conversation"| Desktop
+    AgentAPI -.->|"If agentapi absent"| CI
+```
+
+> [!NOTE]
+> All model endpoints run in the `us` multi-region to access dedicated generative model quotas, while Cloud Run batch workers execute in `europe-west1`.
 
 ---
 
@@ -130,6 +190,7 @@ git clone --depth 1 https://github.com/agent-skills/remote-processing.git ~/.age
     mkdir -p "$d" && ln -sfn ~/.agent-skills/remote-processing "$d/remote-processing"; \
   done
 ```
+
 </details>
 
 ---
