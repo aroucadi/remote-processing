@@ -40,7 +40,7 @@
 
   <!-- Top Metadata Row -->
   <g class="mono" font-size="12" letter-spacing="2.2">
-    <text x="80" y="52" class="dim">REMOTE-PROCESSING / MAIN / CLOUD RUN & VERTEX AI AGENT COMPUTE OFFLOADER</text>
+    <text x="80" y="52" class="dim">REMOTE-PROCESSING / MAIN / CLOUD RUN &amp; VERTEX AI AGENT COMPUTE OFFLOADER</text>
     <text x="1840" y="52" text-anchor="end" class="muted">github.com/aroucadi/remote-processing</text>
   </g>
   <line x1="80" y1="72" x2="1840" y2="72" stroke="#1d1f2b"/>
@@ -94,7 +94,7 @@
       
       <text x="0" y="40" class="accent-hot" font-weight="800">&gt;</text>
       <text x="24" y="40" class="white" font-weight="800" letter-spacing="1.5">4-TIER MODEL WATERFALL</text>
-      <text x="24" y="60" class="muted">Gemini 4 Carbon -> Neon -> Hydrogen -> 3.8 Flash</text>
+      <text x="24" y="60" class="muted">Gemini 4 Carbon -&gt; Neon -&gt; Hydrogen -&gt; 3.8 Flash</text>
       <text x="600" y="40" class="accent-hot" font-weight="800">&gt;</text>
       <text x="624" y="40" class="white" font-weight="800" letter-spacing="1.5">CLOUD RUN SERVICES</text>
       <text x="624" y="60" class="muted">Heavy compute execution in europe-west1</text>
@@ -147,7 +147,7 @@
     <line x1="0" y1="34" x2="1760" y2="34" stroke="#202230"/>
     <text x="24" y="58" font-size="13" font-weight="800" fill="#4285f4">&gt;</text>
     <text x="48" y="58" font-size="13" class="white">python3 remote_dispatcher.py --task batch_audit --model gemini-4-carbon</text>
-    <text x="560" y="58" font-size="12" class="dim"># Offloading to Cloud Run & Vertex AI</text>
+    <text x="560" y="58" font-size="12" class="dim"># Offloading to Cloud Run &amp; Vertex AI</text>
     <text x="1736" y="58" font-size="12" text-anchor="end" fill="#4285f4" font-weight="800">UNLIMITED AGENT HORIZONS</text>
   </g>
 </svg>
