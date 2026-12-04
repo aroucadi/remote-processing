@@ -1,25 +1,27 @@
-<div align="center">
+![remote-processing banner](assets/banner-v2.svg)
 
-# ☁️ remote-processing
+# remote-processing
 
-<h4>Offload compute-heavy, batch, and background agent workloads to Google Cloud Vertex AI and Cloud Run</h4>
+> Offload heavy agent compute, batch jobs, and background scans to Google Cloud Run and Vertex AI. · **4 MODEL TIERS** · 0 CHAT FREEZES · **europe-west1 RUNTIME** · 4-TIER MODEL WATERFALL · CLUSTER OFF-LOAD.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python: 3.10+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![Standard: Open Agent Skills](https://img.shields.io/badge/Standard-Open%20Agent%20Skills-brightgreen.svg)](SKILL.md)
-[![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Python%20Stdlib%20Only-green.svg)](scripts/verify_remote_processing.py)
-[![CI](https://img.shields.io/badge/CI-Passing-success.svg)](.github/workflows/ci.yml)
+Built by **[Alaa Eddine Roucadi](https://www.linkedin.com/in/aroucadi/)** — Enterprise Transformation & Agentic Delivery Systems.
 
-<p>
-  <a href="#visual-demonstration">Visual Demo</a> &middot;
-  <a href="#capabilities-at-a-glance">Capabilities</a> &middot;
-  <a href="#-system-architecture">System Architecture</a> &middot;
-  <a href="#-quickstart-60-second-install">Quickstart</a> &middot;
-  <a href="#-trigger-to-output-matrix">Tool Matrix</a> &middot;
-  <a href="#-community--governance">Community</a>
+<p align="center">
+  <a href="https://github.com/aroucadi/remote-processing/actions">
+    <img src="https://img.shields.io/badge/CI-Passing-4285f4?style=flat-square" alt="CI" />
+  </a>
+  <a href="https://github.com/aroucadi/remote-processing/releases">
+    <img src="https://img.shields.io/badge/Release-v1.2.0-ea4335?style=flat-square" alt="Release" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-f6b44b?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/aroucadi/remote-processing">
+    <img src="https://img.shields.io/badge/Harnesses-Antigravity%20%7C%20Claude%20%7C%20Codex-brightgreen?style=flat-square" alt="Harnesses" />
+  </a>
 </p>
 
-</div>
+---
 
 > ⚡ **Core Operating Axiom:** Deterministic cloud offloading with an automated four-tier fallback waterfall prevents chat freezes and preserves host CPU during exhaustive migrations, large test sweeps, and deep repository audits.
 
